@@ -1,0 +1,53 @@
+package br.com.isaacpatrocinio.planeja_api.dominio.lancamento;
+
+import br.com.isaacpatrocinio.planeja_api.common.exceptions.ValidationException;
+import br.com.isaacpatrocinio.planeja_api.dominio.cartao.CartaoRepository;
+import br.com.isaacpatrocinio.planeja_api.dominio.cartao.model.CartaoEntity;
+import br.com.isaacpatrocinio.planeja_api.dominio.categoria.CategoriaRepository;
+import br.com.isaacpatrocinio.planeja_api.dominio.categoria.model.CategoriaEntity;
+import br.com.isaacpatrocinio.planeja_api.dominio.lancamento.dto.LancamentoDetalhes;
+import br.com.isaacpatrocinio.planeja_api.dominio.lancamento.dto.LancamentoForm;
+import br.com.isaacpatrocinio.planeja_api.dominio.lancamento.mapper.LancamentoMapper;
+import br.com.isaacpatrocinio.planeja_api.dominio.lancamento.model.LancamentoEntity;
+import org.springframework.stereotype.Service;
+
+@Service
+public class LancamentoService {
+
+    private final LancamentoRepository lancamentoRepository;
+    private final CategoriaRepository categoriaRepository;
+    private final CartaoRepository cartaoRepository;
+    private final LancamentoValidator validator;
+    private final LancamentoMapper mapper;
+
+    public LancamentoService(
+            LancamentoRepository lancamentoRepository,
+            CategoriaRepository categoriaRepository,
+            CartaoRepository cartaoRepository,
+            LancamentoValidator validator,
+            LancamentoMapper mapper
+    ) {
+        this.lancamentoRepository = lancamentoRepository;
+        this.cartaoRepository = cartaoRepository;
+        this.categoriaRepository = categoriaRepository;
+        this.mapper = mapper;
+        this.validator = validator;
+    }
+
+    public LancamentoDetalhes criar(LancamentoForm dtoForm) {
+        CategoriaEntity categoria = categoriaRepository.findById(dtoForm.categoriaId()).orElse(null);
+        CartaoEntity cartao = null;
+        if (dtoForm.cartaoId() != null) {
+            cartao = cartaoRepository.findById(dtoForm.cartaoId()).orElse(null);
+        }
+
+        var result = validator.validar(dtoForm, categoria, cartao);
+        if (result.isInvalido()) {
+            throw new ValidationException(result.getCamposInvalidos());
+        }
+
+        LancamentoEntity entity = mapper.toEntity(dtoForm, categoria, cartao);
+        lancamentoRepository.save(entity);
+        return mapper.toDtoDetalhes(entity);
+    }
+}

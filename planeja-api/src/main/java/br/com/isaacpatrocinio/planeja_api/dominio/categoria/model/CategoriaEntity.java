@@ -1,5 +1,6 @@
 package br.com.isaacpatrocinio.planeja_api.dominio.categoria.model;
 
+import br.com.isaacpatrocinio.planeja_api.dominio.lancamento.model.LancamentoEntity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;

@@ -27,10 +27,11 @@ public class CartaoEntity {
     private LocalDateTime dataCadastro;
 
     @Column(name = "ativo")
-    private Boolean ativo = true;
+    private Boolean ativo;
 
     @PrePersist
     public void prePersist() {
         setDataCadastro(LocalDateTime.now());
+        setAtivo(true);
     }
 }

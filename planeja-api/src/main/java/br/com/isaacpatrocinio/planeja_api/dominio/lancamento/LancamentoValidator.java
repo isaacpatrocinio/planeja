@@ -14,25 +14,20 @@ public class LancamentoValidator {
     public ValidationResult validar(LancamentoForm dtoForm, CategoriaEntity categoria, CartaoEntity cartao) {
         var result = ValidationResult.obter();
 
-        boolean isTipoReceita = TipoLancamento.RECEITA == dtoForm.tipo();
-        boolean isTipoDespesa = TipoLancamento.DESPESA == dtoForm.tipo();
-        boolean isStatusCategoriaInativo = Boolean.FALSE.equals(categoria.getAtivo());
-        boolean isStatusCartaoInativo = Boolean.FALSE.equals(cartao.getAtivo());
-
         if (categoria == null) {
             result.add(new CampoInvalido("categoriaId", "Categoria não encontrada."));
-        } else if (isStatusCategoriaInativo) {
+        } else if (Boolean.FALSE.equals(categoria.getAtivo())) {
             result.add(new CampoInvalido("categoriaId", "Categoria inativa."));
         }
 
-        if (cartao != null && isTipoReceita) {
+        if (cartao != null && TipoLancamento.RECEITA == dtoForm.tipo()) {
             result.add(new CampoInvalido("cartaoId", "Lançamento do tipo RECEITA não aceita cartão."));
         }
 
-        if (isTipoDespesa && dtoForm.cartaoId() != null) {
+        if (TipoLancamento.DESPESA == dtoForm.tipo() && dtoForm.cartaoId() != null) {
             if (cartao == null) {
                 result.add(new CampoInvalido("cartaoId", "Cartão não encontrado."));
-            } else if (isStatusCartaoInativo) {
+            } else if (Boolean.FALSE.equals(cartao.getAtivo())) {
                 result.add(new CampoInvalido("cartaoId", "Cartão inativo."));
             }
         }

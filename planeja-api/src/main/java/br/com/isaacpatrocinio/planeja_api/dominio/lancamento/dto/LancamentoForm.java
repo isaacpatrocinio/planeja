@@ -12,6 +12,8 @@ public record LancamentoForm(
         @NotNull(message = "Campo obrigatório.")
         UUID categoriaId,
         @NotNull(message = "Campo obrigatório.")
+        String descricao,
+        @NotNull(message = "Campo obrigatório.")
         TipoLancamento tipo,
         @NotNull(message = "Campo obrigatório.")
         LocalDate data,

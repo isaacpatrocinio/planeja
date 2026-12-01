@@ -7,6 +7,7 @@ import java.time.LocalDate;
 
 public record LancamentoDetalhes(
         String id,
+        String descricao,
         String categoriaId,
         String categoriaNome,
         String cartaoId,

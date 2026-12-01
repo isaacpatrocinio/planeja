@@ -21,6 +21,9 @@ public class LancamentoEntity {
     private UUID id;
 
     @Column(nullable = false)
+    private String descricao;
+
+    @Column(nullable = false)
     @Enumerated(value = EnumType.STRING)
     private TipoLancamento tipo;
 

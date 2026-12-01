@@ -9,6 +9,6 @@ import org.mapstruct.MappingTarget;
 @Mapper(componentModel = "spring")
 public interface CartaoMapper {
     CartaoEntity toEntity(CartaoForm form);
-    CartaoDetalhes toDetalhes(CartaoEntity entity);
+    CartaoDetalhes toDtoDetalhes(CartaoEntity entity);
     void updateEntity(CartaoForm form, @MappingTarget CartaoEntity entity);
 }

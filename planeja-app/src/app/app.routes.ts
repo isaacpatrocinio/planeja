@@ -4,6 +4,7 @@ import { ListagemCartoes } from './cartoes/listagem-cartoes/listagem-cartoes';
 import { CadastroCategoria } from './categorias/cadastro-categoria/cadastro-categoria';
 import { Template } from './template/template';
 import { ListagemCategorias } from './categorias/listagem-categorias/listagem-categorias';
+import { CadastroLancamento } from './lancamentos/cadastro-lancamento/cadastro-lancamento';
 
 export const routes: Routes = [
     {
@@ -25,6 +26,10 @@ export const routes: Routes = [
           {
             path: "listagem-categorias",
             component: ListagemCategorias
+          },
+          {
+            path: "cadastro-lancamentos",
+            component: CadastroLancamento
           }
         ]
     }

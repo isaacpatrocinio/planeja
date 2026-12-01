@@ -31,6 +31,7 @@ export class CadastroCategoria {
 
   isFormInvalid(): boolean {
     if (this.form.invalid) {
+      this.toast.error('Erro de validação, verifique os valores informados.')
       this.form.markAllAsTouched()
       return true
     }
@@ -55,26 +56,26 @@ export class CadastroCategoria {
     })
   }
 
-    private aplicarErroValidacaoApi(response: ValidationResponse): void {
-      response
-        .camposInvalidos
-        .forEach(c => {
-          const control = this.form.get(c.campo)
-          if (control) {
-            control.setErrors(
-              { apiError: c.erro }
-            )
-            control.markAsTouched()
-          }
-        })
+  private aplicarErroValidacaoApi(response: ValidationResponse): void {
+    response
+      .camposInvalidos
+      .forEach(c => {
+        const control = this.form.get(c.campo)
+        if (control) {
+          control.setErrors(
+            { apiError: c.erro }
+          )
+          control.markAsTouched()
+        }
+      })
+  }
+
+  private onApiError(response: any): void {
+    if (response.status === 422) {
+      this.aplicarErroValidacaoApi(response.error)
+      this.toast.error('Erro de validação. Verifique os campos informados.')
+      return
     }
-  
-    private onApiError(response: any): void {
-      if (response.status === 422) {
-        this.aplicarErroValidacaoApi(response.error)
-        this.toast.error('Erro de validação. Verifique os campos informados.')
-        return
-      }
-      this.toast.error('Ocorreu um erro a processar a requisição.')
-    }
+    this.toast.error('Ocorreu um erro a processar a requisição.')
+  }
 }

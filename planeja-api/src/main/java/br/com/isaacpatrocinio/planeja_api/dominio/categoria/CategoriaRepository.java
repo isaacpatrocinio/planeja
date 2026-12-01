@@ -9,4 +9,5 @@ import java.util.UUID;
 
 public interface CategoriaRepository extends JpaRepository<CategoriaEntity, UUID> {
     boolean existsByNome(String nome);
+    List<CategoriaEntity> findByAtivoTrue();
 }

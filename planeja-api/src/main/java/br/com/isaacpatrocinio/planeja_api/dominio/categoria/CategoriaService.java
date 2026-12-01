@@ -84,4 +84,13 @@ public class CategoriaService {
         objCategoria.setAtivo(!objCategoria.getAtivo());
         repository.save(objCategoria);
     }
+
+    @Transactional(readOnly = true)
+    public List<CategoriaDetalhes> listarApenasAtivos() {
+        return repository
+                .findByAtivoTrue()
+                .stream()
+                .map(mapper::toDtoDetalhes)
+                .toList();
+    }
 }

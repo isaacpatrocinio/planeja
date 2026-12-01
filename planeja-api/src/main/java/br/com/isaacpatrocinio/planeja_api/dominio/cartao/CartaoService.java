@@ -2,21 +2,17 @@ package br.com.isaacpatrocinio.planeja_api.dominio.cartao;
 
 import br.com.isaacpatrocinio.planeja_api.common.exceptions.RegistroNaoEncontradoException;
 import br.com.isaacpatrocinio.planeja_api.common.exceptions.ValidationException;
-import br.com.isaacpatrocinio.planeja_api.common.validation.CampoInvalido;
 import br.com.isaacpatrocinio.planeja_api.dominio.cartao.dto.CartaoDetalhes;
 import br.com.isaacpatrocinio.planeja_api.dominio.cartao.dto.CartaoForm;
 import br.com.isaacpatrocinio.planeja_api.dominio.cartao.mapper.CartaoMapper;
 import br.com.isaacpatrocinio.planeja_api.dominio.cartao.model.CartaoEntity;
 import jakarta.transaction.Transactional;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 @Service
 public class CartaoService {
@@ -37,12 +33,12 @@ public class CartaoService {
         }
         CartaoEntity entity = mapper.toEntity(form);
         repository.save(entity);
-        return mapper.toDetalhes(entity);
+        return mapper.toDtoDetalhes(entity);
     }
 
     public CartaoDetalhes obterDetalhes(UUID id) {
         var obj = repository.findById(id);
-        var dto = obj.map(mapper::toDetalhes);
+        var dto = obj.map(mapper::toDtoDetalhes);
         return dto.orElseThrow(RegistroNaoEncontradoException::new);
     }
 
@@ -50,7 +46,7 @@ public class CartaoService {
         var entityList = repository.findAll();
         return entityList
                 .stream()
-                .map(mapper::toDetalhes)
+                .map(mapper::toDtoDetalhes)
                 .toList();
     }
 
@@ -59,7 +55,7 @@ public class CartaoService {
     ) {
         return repository
                 .findAll(pageRequest)
-                .map(mapper::toDetalhes);
+                .map(mapper::toDtoDetalhes);
     }
 
     @Transactional
@@ -86,5 +82,14 @@ public class CartaoService {
                 .findById(id)
                 .orElseThrow(RegistroNaoEncontradoException::new);
         obj.setAtivo(!obj.getAtivo());
+    }
+
+    @Transactional
+    public List<CartaoDetalhes> listarApenasAtivos() {
+        return repository
+                .findByAtivoTrue()
+                .stream()
+                .map(mapper::toDtoDetalhes)
+                .toList();
     }
 }

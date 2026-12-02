@@ -14,7 +14,6 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/cartoes")
-@CrossOrigin("*")
 public class CartaoController {
     private final CartaoService service;
 

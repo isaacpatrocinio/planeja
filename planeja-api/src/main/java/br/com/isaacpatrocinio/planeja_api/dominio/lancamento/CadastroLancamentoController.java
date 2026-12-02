@@ -14,7 +14,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping(value = "/lancamentos")
-@CrossOrigin("*")
 public class CadastroLancamentoController {
 
     private final LancamentoService lancamentoService;

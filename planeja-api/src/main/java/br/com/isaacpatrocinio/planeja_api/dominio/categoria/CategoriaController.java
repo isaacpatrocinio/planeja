@@ -13,7 +13,6 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/categorias")
-@CrossOrigin("*")
 public class CategoriaController {
 
     private final CategoriaService service;
@@ -28,11 +27,11 @@ public class CategoriaController {
         return ResponseEntity.status(HttpStatus.CREATED).body(obj);
     }
 
-//    @GetMapping
-//    public ResponseEntity<List<CategoriaDetalhes>> listarTodos() {
-//        List<CategoriaDetalhes> list = service.listarTodos();
-//        return ResponseEntity.status(HttpStatus.OK).body(list);
-//    }
+//  @GetMapping
+//  public ResponseEntity<List<CategoriaDetalhes>> listarTodos() {
+//      List<CategoriaDetalhes> list = service.listarTodos();
+//      return ResponseEntity.status(HttpStatus.OK).body(list);
+//  }
 
     @GetMapping
     public Page<CategoriaDetalhes> listarTodosPaginados(

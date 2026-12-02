@@ -9,7 +9,16 @@ import br.com.isaacpatrocinio.planeja_api.dominio.lancamento.dto.LancamentoDetal
 import br.com.isaacpatrocinio.planeja_api.dominio.lancamento.dto.LancamentoForm;
 import br.com.isaacpatrocinio.planeja_api.dominio.lancamento.mapper.LancamentoMapper;
 import br.com.isaacpatrocinio.planeja_api.dominio.lancamento.model.LancamentoEntity;
+import br.com.isaacpatrocinio.planeja_api.dominio.lancamento.model.TipoLancamento;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.time.YearMonth;
+import java.time.temporal.ChronoField;
+import java.util.UUID;
 
 @Service
 public class LancamentoService {
@@ -49,5 +58,28 @@ public class LancamentoService {
         LancamentoEntity entity = mapper.toEntity(dtoForm, categoria, cartao);
         lancamentoRepository.save(entity);
         return mapper.toDtoDetalhes(entity);
+    }
+
+    public Page<LancamentoDetalhes> listar(
+            PageRequest pageRequest,
+            TipoLancamento tipo,
+            YearMonth mes,
+            UUID categoriaId
+    ) {
+        Specification<LancamentoEntity> spec = Specification.unrestricted();
+
+        if(tipo != null) {
+            spec = spec.and(LancamentoSpecification.tipoEqual(tipo));
+        }
+        if(mes != null) {
+            spec = spec.and(LancamentoSpecification.mesEqual(mes));
+        }
+        if(categoriaId != null) {
+            spec = spec.and(LancamentoSpecification.categoriaEqual(categoriaId));
+        }
+
+        return lancamentoRepository
+                .findAll(spec, pageRequest)
+                .map(mapper::toDtoDetalhes);
     }
 }

@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 import java.util.Map;
@@ -55,6 +56,22 @@ public class GlobalExceptionHandler {
             RegistroNaoEncontradoException e
     ) {
         var status = HttpStatus.NOT_FOUND;
+        var responseMap = Map.of(
+                "timestamp", LocalDateTime.now(),
+                "status", status.value(),
+                "error", e.getMessage(),
+                "message", e.getMessage()
+        );
+
+        return ResponseEntity.status(status).body(responseMap);
+    }
+
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<?> handleResponseStatusException(
+            ResponseStatusException e
+    ) {
+        var status = e.getStatusCode();
+
         var responseMap = Map.of(
                 "timestamp", LocalDateTime.now(),
                 "status", status.value(),

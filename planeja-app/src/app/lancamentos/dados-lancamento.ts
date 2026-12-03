@@ -20,3 +20,11 @@ export interface DetalhesLancamento {
     data: Date;
     valor: number;
 }
+
+export class FiltroLancamento {
+    mes!: string;
+    tipo!: TipoLancamento;
+    categoriaId!: string;
+    page!: number;
+    size!: number;
+}

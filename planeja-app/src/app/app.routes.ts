@@ -5,33 +5,38 @@ import { CadastroCategoria } from './categorias/cadastro-categoria/cadastro-cate
 import { Template } from './template/template';
 import { ListagemCategorias } from './categorias/listagem-categorias/listagem-categorias';
 import { CadastroLancamento } from './lancamentos/cadastro-lancamento/cadastro-lancamento';
+import { ListagemLancamentos } from './lancamentos/listagem-lancamentos/listagem-lancamentos';
 
 export const routes: Routes = [
-    {
-        path: "paginas",
-        component: Template,
-        children: [
-          {
-            path: "cadastro-cartoes",
-            component: CadastroCartao
-          },
-          {
-            path: "listagem-cartoes",
-            component: ListagemCartoes
-          },
-          {
-            path: "cadastro-categorias",
-            component: CadastroCategoria
-          },
-          {
-            path: "listagem-categorias",
-            component: ListagemCategorias
-          },
-          {
-            path: "cadastro-lancamentos",
-            component: CadastroLancamento
-          }
-        ]
-    }
+  {
+    path: "paginas",
+    component: Template,
+    children: [
+      {
+        path: "cadastro-cartoes",
+        component: CadastroCartao
+      },
+      {
+        path: "listagem-cartoes",
+        component: ListagemCartoes
+      },
+      {
+        path: "cadastro-categorias",
+        component: CadastroCategoria
+      },
+      {
+        path: "listagem-categorias",
+        component: ListagemCategorias
+      },
+      {
+        path: "cadastro-lancamentos",
+        component: CadastroLancamento
+      },
+      {
+        path: "listagem-lancamentos",
+        component: ListagemLancamentos
+      }
+    ]
+  }
 ];
 

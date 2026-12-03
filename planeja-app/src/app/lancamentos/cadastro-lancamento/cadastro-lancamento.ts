@@ -10,6 +10,7 @@ import { Header } from '../../common/components/header/header';
 import { CommonModule } from '@angular/common';
 import { NgxMaskDirective } from 'ngx-mask';
 import { ValidationResponse } from '../../common/validation/validation-error-model';
+import { RouterLink } from '@angular/router';
 
 interface CadastroLancamentoForm {
   categoriaId: FormControl<string>;
@@ -22,7 +23,7 @@ interface CadastroLancamentoForm {
 
 @Component({
   selector: 'app-cadastro-lancamento',
-  imports: [Header, ɵInternalFormsSharedModule, ReactiveFormsModule, CommonModule, NgxMaskDirective],
+  imports: [Header, ɵInternalFormsSharedModule, ReactiveFormsModule, CommonModule, NgxMaskDirective, RouterLink],
   templateUrl: './cadastro-lancamento.html',
   styleUrl: './cadastro-lancamento.scss',
 })

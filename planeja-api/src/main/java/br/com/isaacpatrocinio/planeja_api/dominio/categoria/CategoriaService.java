@@ -9,6 +9,7 @@ import br.com.isaacpatrocinio.planeja_api.dominio.categoria.mapper.CategoriaMapp
 import br.com.isaacpatrocinio.planeja_api.dominio.categoria.model.CategoriaEntity;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -42,7 +43,7 @@ public class CategoriaService {
 
     @Transactional(readOnly = true)
     public List<CategoriaDetalhes> listarTodos() {
-        var listCategoria = repository.findAll();
+        var listCategoria = repository.findAll(Sort.by("nome"));
         return listCategoria
                 .stream()
                 .map(mapper::toDtoDetalhes)

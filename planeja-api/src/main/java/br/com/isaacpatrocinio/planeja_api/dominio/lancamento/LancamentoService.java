@@ -1,5 +1,6 @@
 package br.com.isaacpatrocinio.planeja_api.dominio.lancamento;
 
+import br.com.isaacpatrocinio.planeja_api.common.exceptions.RegistroNaoEncontradoException;
 import br.com.isaacpatrocinio.planeja_api.common.exceptions.ValidationException;
 import br.com.isaacpatrocinio.planeja_api.dominio.cartao.CartaoRepository;
 import br.com.isaacpatrocinio.planeja_api.dominio.cartao.model.CartaoEntity;
@@ -81,5 +82,12 @@ public class LancamentoService {
         return lancamentoRepository
                 .findAll(spec, pageRequest)
                 .map(mapper::toDtoDetalhes);
+    }
+
+    public void deletar(UUID id) {
+        var obj = lancamentoRepository.findById(id)
+                .orElseThrow(RegistroNaoEncontradoException::new);
+        lancamentoRepository.delete(obj);
+
     }
 }

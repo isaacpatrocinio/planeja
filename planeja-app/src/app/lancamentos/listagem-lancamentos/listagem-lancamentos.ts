@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, HostListener, inject, OnInit } from '@angular/core';
 import { Header } from '../../common/components/header/header';
 import { DetalhesLancamento, FiltroLancamento, TipoLancamento } from '../dados-lancamento';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -70,9 +70,8 @@ export class ListagemLancamentos implements OnInit {
   }
 
   aplicarFiltros(): void {
-    console.log(this.form.value)
-    this.listarLancamentos()
     this.paginaAtual = 0
+    this.listarLancamentos()
   }
 
   limparFiltros() {
@@ -128,5 +127,43 @@ export class ListagemLancamentos implements OnInit {
     if (listagem.totalElements === 0) return 0
 
     return (Math.min((listagem.number + 1) * listagem.size, listagem.totalElements))
+  }
+
+  // // //
+  lancamentoParaExcluir: DetalhesLancamento | null = null
+  excluindo = false
+
+  abrirConfirmacao(lancamento: DetalhesLancamento): void {
+    this.lancamentoParaExcluir = lancamento
+  }
+
+  @HostListener('document:keydown.escape')
+  cancelarExclusao(): void {
+    if (this.excluindo) return
+    this.lancamentoParaExcluir = null
+  }
+
+  confirmarExclusao(): void {
+    if (!this.lancamentoParaExcluir) return
+
+    this.excluindo = true
+    this.service
+      .deletarLancamento(this.lancamentoParaExcluir.id)
+      .subscribe({
+        next: () => {
+          this.toast.success("Registro deletado com sucesso!")
+          this.fecharModal()
+          this.listarLancamentos()
+        },
+        error: () => {
+          this.toast.error("Ocorreu um erro ao deletar o registro.")
+          this.fecharModal()
+        }
+      })
+  }
+
+  private fecharModal(): void {
+    this.excluindo = false
+    this.lancamentoParaExcluir = null
   }
 }

@@ -57,9 +57,6 @@ export class CadastroLancamento implements OnInit {
         next: () => {
           this.toast.success('Lançamento cadastrado com sucesso!')
           this.form.reset()
-        },
-        error: (error) => {
-
         }
       })
 

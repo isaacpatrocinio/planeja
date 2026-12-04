@@ -61,6 +61,7 @@
                         <th>Ações</th>
                     </tr>
                 </thead>
+
                 <tbody>
                     @for (lancamento of listagem.content; track lancamento.id) {
                     <tr>
@@ -70,14 +71,15 @@
                         <td>{{lancamento.descricao}}</td>
                         <td>{{lancamento.valor | currency}}</td>
                         <td class="text-center">
-                            <button class="icon-btn danger" title="Excluir" (click)="deletar(lancamento.id)">
-                                <i class="fa-solid fa-trash"></i>
+                            <button class="icon-btn danger" title="Excluir" (click)=" abrirConfirmacao(lancamento)">
+                                <i class=" fa-solid fa-trash"></i>
                             </button>
                         </td>
                     </tr>
                     }
                 </tbody>
             </table>
+
             <div class="table-footer">
                 <span>
                     Mostrando {{registroInicial(listagem)}} - {{registroFinal(listagem)}} de {{listagem.totalElements}}
@@ -106,3 +108,35 @@
     </div>
 
 </main>
+
+<!---->
+
+@if (lancamentoParaExcluir) {
+<div class="modal-overlay" (click)="cancelarExclusao()">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo"
+        (click)="$event.stopPropagation()">
+
+        <div class="modal-icon">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+
+        <h2 id="modal-titulo">Excluir lançamento?</h2>
+
+        <p class="modal-text">
+            Você está prestes a excluir
+            <strong>{{lancamentoParaExcluir.descricao}}</strong>
+            ({{lancamentoParaExcluir.valor | currency}}).
+            Essa ação não pode ser desfeita.
+        </p>
+
+        <div class="modal-actions">
+            <button type="button" class="btn-secondary" [disabled]="excluindo" (click)="cancelarExclusao()">
+                Cancelar
+            </button>
+            <button type="button" class="btn-danger" [disabled]="excluindo" (click)="confirmarExclusao()">
+                {{ excluindo ? 'Excluindo...' : 'Excluir' }}
+            </button>
+        </div>
+    </div>
+</div>
+}

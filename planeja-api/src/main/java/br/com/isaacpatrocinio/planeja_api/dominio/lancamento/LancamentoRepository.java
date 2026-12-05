@@ -28,7 +28,7 @@ public interface LancamentoRepository extends
     );
 
     @Query("""
-            select lancamento.categoria.nome, sum(lancamento.valor) from LancamentoEntity lancamento
+            select lancamento.categoria.nome, coalesce(sum(lancamento.valor), 0) from LancamentoEntity lancamento
             where lancamento.tipo = :tipo
             and lancamento.data between :inicio and :fim
             group by lancamento.categoria.nome

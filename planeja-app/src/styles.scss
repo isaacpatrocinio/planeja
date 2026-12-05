@@ -24,7 +24,7 @@ body {
 
 .app-container {
     display: flex;
-    height: 100vh;
+    min-height: 100vh;
 }
 
 /* Sidebar */
@@ -34,6 +34,11 @@ body {
     color: var(--branco);
     display: flex;
     flex-direction: column;
+
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    align-self: flex-start;
 }
 
 .sidebar-logo {
@@ -87,7 +92,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .header h1 {
@@ -112,7 +117,7 @@ body {
     background-color: var(--branco);
     border-radius: 10px;
     padding: 25px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
 }
 
 .card {
@@ -120,7 +125,7 @@ body {
     border-radius: 10px;
     padding: 25px;
     max-width: 500px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
 }
 
 .card h2 {
@@ -394,7 +399,7 @@ body {
         background-color: #ffffff;
         border-radius: 10px;
         padding: 15px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
     }
 
     .datatable td {

@@ -27,7 +27,6 @@ body {
     min-height: 100vh;
 }
 
-/* Sidebar */
 .sidebar {
     width: 240px;
     background-color: var(--turquesa);
@@ -77,14 +76,12 @@ body {
     background-color: rgba(255, 255, 255, 0.2);
 }
 
-/* Main */
 .main-content {
     flex: 1;
     display: flex;
     flex-direction: column;
 }
 
-/* Header */
 .header {
     height: 65px;
     background-color: var(--branco);
@@ -107,12 +104,10 @@ body {
     font-size: 14px;
 }
 
-/* Content */
 .content {
     padding: 25px;
 }
 
-/* Card */
 .card-full {
     background-color: var(--branco);
     border-radius: 10px;
@@ -132,10 +127,6 @@ body {
     margin-bottom: 20px;
     color: var(--turquesa-escuro);
 }
-
-/* ========================= */
-/* ====== TABELA ========= */
-/* ========================= */
 
 .table-card {
     margin-top: 20px;
@@ -176,7 +167,6 @@ body {
     transform: scale(1.002);
 }
 
-/* Alinhamentos */
 .text-center {
     text-align: left;
 }
@@ -186,9 +176,6 @@ body {
     font-weight: 600;
 }
 
-/* ========================= */
-/* ====== BADGES ========= */
-/* ========================= */
 
 .badge {
     padding: 6px 12px;
@@ -207,10 +194,6 @@ body {
     background-color: #fef5e7;
     color: #f39c12;
 }
-
-/* ========================= */
-/* ===== BOTÕES AÇÃO ===== */
-/* ========================= */
 
 .icon-btn {
     width: 34px;
@@ -239,10 +222,6 @@ body {
 .icon-btn.danger:hover {
     background-color: #e74c3c;
 }
-
-/* ========================= */
-/* ====== PAGINAÇÃO ====== */
-/* ========================= */
 
 .table-footer {
     margin-top: 20px;
@@ -286,10 +265,6 @@ body {
     opacity: 0.4;
     cursor: not-allowed;
 }
-
-/* ========================= */
-/* ====== FORM ========= */
-/* ========================= */
 
 .form-group {
     margin-bottom: 15px;
@@ -346,10 +321,6 @@ body {
     opacity: 0.9;
 }
 
-/* ========================= */
-/* ===== RESPONSIVO ====== */
-/* ========================= */
-
 @media (max-width: 768px) {
 
     .sidebar {
@@ -374,11 +345,6 @@ body {
         font-size: 13px;
     }
 }
-
-
-/* ========================= */
-/* === TABLE RESPONSIVA ==== */
-/* ========================= */
 
 @media (max-width: 768px) {
 
@@ -441,10 +407,6 @@ body {
     }
 }
 
-/* =========================
-   FORM VALIDATION HINT
-   ========================= */
-
 .form-hint {
     font-size: 12px;
     margin-top: 4px;
@@ -466,11 +428,6 @@ body {
     background-color: rgba(231, 76, 60, 0.03);
 }
 
-/* =========================
-   FEEDBACK MESSAGES
-   ========================= */
-
-
 .feedback-container {
     margin-bottom: 20px;
 }
@@ -491,8 +448,6 @@ body {
     gap: 10px;
 }
 
-/* Tipos */
-
 .feedback-success {
     background-color: rgba(26, 188, 156, 0.15);
     color: var(--turquesa-escuro);
@@ -512,8 +467,6 @@ body {
     background-color: rgba(52, 152, 219, 0.15);
     color: #2c6da0;
 }
-
-/* Botão fechar */
 
 .feedback-close {
     background: none;

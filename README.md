@@ -52,4 +52,31 @@ Aplicação full-stack de **controle de gastos**: registre despesas ou receitas,
   "bandeira": "MASTERCARD"
 }
 ```
- 
+ ### Cadastrar novo usuário
+
+- **URL:** `/auth/signup`
+- **Método:** `POST`
+- **Resposta:** `200 OK`
+- **Corpo da requisição:**
+
+```json
+{
+  "nome": "",
+  "login": "",
+  "senha": ""
+}
+```
+
+### Login
+
+- **URL:** `/auth/signin`
+- **Método:** `POST`
+- **Resposta:** `200 OK`
+- **Corpo da requisição:**
+
+```json
+{
+  "login": "",
+  "senha": ""
+}
+```

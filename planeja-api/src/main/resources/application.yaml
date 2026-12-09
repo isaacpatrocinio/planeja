@@ -17,3 +17,8 @@ spring:
     console:
       enabled: true
       path: /h2-console
+
+app:
+  jwt:
+    secret: ${API_KEY}
+    expiration-seconds: ${EXP_TIME:3600}

@@ -1,6 +1,10 @@
 # 💰 Planeja
- 
+
 Aplicação full-stack de **controle de gastos**: registre despesas ou receitas, organize por categoria e acompanhe para onde seu dinheiro está indo.
+
+## Layout
+![Dashboard](./assets/images/dashboard.png)
+![Lançamentos](./assets/images/lancamentos.png)
  
 ## Arquitetura
  

@@ -4,6 +4,8 @@ Aplicação full-stack de **controle de gastos**: registre despesas ou receitas,
 
 ## Layout
 ![Dashboard](./assets/images/dashboard.png)
+
+
 ![Lançamentos](./assets/images/lancamentos.png)
  
 ## Arquitetura

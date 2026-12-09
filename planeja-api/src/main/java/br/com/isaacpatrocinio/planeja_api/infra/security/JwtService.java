@@ -57,14 +57,17 @@ public class JwtService {
     public String gerarToken(UsuarioEntity usuario) {
         long expiration = calcularTempoDeExpiracaoEmSegundos();
 
-        String header = toBase64Url("{\"alg\": \"HS256\", \"typ\": \"JWT\"}");
+        Map<String, Object> headerClaims = new LinkedHashMap<>();
+        headerClaims.put("alg", "HS256");
+        headerClaims.put("typ", "JWT");
+        String header = toBase64Url(toJson(headerClaims));
 
-        Map<String, Object> claims = new LinkedHashMap<>();
-        claims.put("sub", usuario.getId().toString());
-        claims.put("nome", usuario.getNome());
-        claims.put("exp", getExpirationInSeconds());
+        Map<String, Object> payloadClaims = new LinkedHashMap<>();
+        payloadClaims.put("sub", usuario.getId().toString());
+        payloadClaims.put("nome", usuario.getNome());
+        payloadClaims.put("exp", getExpirationInSeconds());
 
-        String payload = toBase64Url(toJson(claims));
+        String payload = toBase64Url(toJson(payloadClaims));
 
         String assinatura = assinar(header + "." + payload);
 
@@ -74,9 +77,13 @@ public class JwtService {
     private String assinar(String conteudo) {
         try {
             Mac mac = Mac.getInstance(ALGORITMO);
+
             byte[] bytesSecret = secret.getBytes(StandardCharsets.UTF_8);
+
             var chavePrivada = new SecretKeySpec(bytesSecret, ALGORITMO);
+
             mac.init(chavePrivada);
+
             var assinatura = mac.doFinal(conteudo.getBytes(StandardCharsets.UTF_8));
 
             return Base64.getUrlEncoder().withoutPadding().encodeToString(assinatura);

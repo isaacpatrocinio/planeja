@@ -1,6 +1,7 @@
 package br.com.isaacpatrocinio.planeja_api.infra.handlers;
 
 import br.com.isaacpatrocinio.planeja_api.common.exceptions.RegistroNaoEncontradoException;
+import br.com.isaacpatrocinio.planeja_api.common.exceptions.UnauthorizedException;
 import br.com.isaacpatrocinio.planeja_api.common.exceptions.ValidationException;
 import br.com.isaacpatrocinio.planeja_api.common.validation.CampoInvalido;
 import org.springframework.http.HttpStatus;
@@ -71,6 +72,22 @@ public class GlobalExceptionHandler {
             ResponseStatusException e
     ) {
         var status = e.getStatusCode();
+
+        var responseMap = Map.of(
+                "timestamp", LocalDateTime.now(),
+                "status", status.value(),
+                "error", e.getMessage(),
+                "message", e.getMessage()
+        );
+
+        return ResponseEntity.status(status).body(responseMap);
+    }
+
+    @ExceptionHandler(UnauthorizedException.class)
+    public ResponseEntity<?> handleUnauthorizedException(
+            UnauthorizedException e
+    ) {
+        var status = HttpStatus.UNAUTHORIZED;
 
         var responseMap = Map.of(
                 "timestamp", LocalDateTime.now(),

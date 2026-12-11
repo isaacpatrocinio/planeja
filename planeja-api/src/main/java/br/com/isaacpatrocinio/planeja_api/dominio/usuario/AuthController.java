@@ -3,6 +3,7 @@ package br.com.isaacpatrocinio.planeja_api.dominio.usuario;
 import br.com.isaacpatrocinio.planeja_api.dominio.usuario.dto.AuthResponse;
 import br.com.isaacpatrocinio.planeja_api.dominio.usuario.dto.LoginForm;
 import br.com.isaacpatrocinio.planeja_api.dominio.usuario.dto.UsuarioCadastroForm;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -29,8 +30,10 @@ public class AuthController {
 
     @PostMapping(value = "/signin")
     public AuthResponse autenticar(
-            @RequestBody @Valid LoginForm form
+            @RequestBody @Valid LoginForm form,
+            HttpServletRequest request
     ) {
+        var usuarioRequisicao = request.getAttribute("usuarioAutenticado");
         return authService.autenticar(form);
     }
 }

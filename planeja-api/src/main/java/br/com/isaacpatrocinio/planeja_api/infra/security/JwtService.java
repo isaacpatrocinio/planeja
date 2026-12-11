@@ -1,9 +1,11 @@
 package br.com.isaacpatrocinio.planeja_api.infra.security;
 
+import br.com.isaacpatrocinio.planeja_api.dominio.usuario.UsuarioRepository;
 import br.com.isaacpatrocinio.planeja_api.dominio.usuario.model.UsuarioEntity;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
 import javax.crypto.Mac;
@@ -13,11 +15,13 @@ import java.time.Instant;
 import java.util.Base64;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.UUID;
 
 @Service
 public class JwtService {
 
     private static final String ALGORITMO = "HmacSHA256";
+    private final UsuarioRepository usuarioRepository;
 
     @Value("${app.jwt.secret}")
     private String secret;
@@ -27,16 +31,19 @@ public class JwtService {
 
     private final ObjectMapper objectMapper;
 
-    public JwtService(ObjectMapper objectMapper) {
+    public JwtService(ObjectMapper objectMapper, UsuarioRepository usuarioRepository) {
         this.objectMapper = objectMapper;
+        this.usuarioRepository = usuarioRepository;
     }
 
     public long getExpirationInSeconds() {
         return expirationInSeconds;
     }
 
-    private long calcularTempoDeExpiracaoEmSegundos() {
-        return Instant.now().plusSeconds(expirationInSeconds).getEpochSecond();
+    private long calcularTempoDeExpiracaoTokenEmSegundos() {
+        return Instant.now()
+                .plusSeconds(expirationInSeconds)
+                .getEpochSecond();
     }
 
     private String toBase64Url(String valor) {
@@ -49,46 +56,83 @@ public class JwtService {
     public String toJson(Object objeto) {
         try {
             return objectMapper.writeValueAsString(objeto);
-        } catch(JacksonException e) {
-            throw new IllegalStateException("Erro ao gerar o payload do JWT.", e);
+        } catch (JacksonException e) {
+            throw new IllegalStateException("Erro ao gerar JSON.", e);
         }
     }
 
     public String gerarToken(UsuarioEntity usuario) {
-        long expiration = calcularTempoDeExpiracaoEmSegundos();
+        long expiration = calcularTempoDeExpiracaoTokenEmSegundos();
 
-        Map<String, Object> headerClaims = new LinkedHashMap<>();
-        headerClaims.put("alg", "HS256");
-        headerClaims.put("typ", "JWT");
-        String header = toBase64Url(toJson(headerClaims));
+        Map<String, Object> headerMap = new LinkedHashMap<>();
+        headerMap.put("alg", "HS256");
+        headerMap.put("typ", "JWT");
+        String header = toBase64Url(toJson(headerMap));
 
-        Map<String, Object> payloadClaims = new LinkedHashMap<>();
-        payloadClaims.put("sub", usuario.getId().toString());
-        payloadClaims.put("nome", usuario.getNome());
-        payloadClaims.put("exp", getExpirationInSeconds());
+        Map<String, Object> payloadMap = new LinkedHashMap<>();
+        payloadMap.put("sub", usuario.getId().toString());
+        payloadMap.put("nome", usuario.getNome());
+        payloadMap.put("exp", expiration);
 
-        String payload = toBase64Url(toJson(payloadClaims));
+        String payload = toBase64Url(toJson(payloadMap));
 
         String assinatura = assinar(header + "." + payload);
 
         return header + "." + payload + "." + assinatura;
     }
 
-    private String assinar(String conteudo) {
+    private String assinar(String conteudoAssinatura) {
         try {
             Mac mac = Mac.getInstance(ALGORITMO);
-
             byte[] bytesSecret = secret.getBytes(StandardCharsets.UTF_8);
 
             var chavePrivada = new SecretKeySpec(bytesSecret, ALGORITMO);
-
             mac.init(chavePrivada);
 
-            var assinatura = mac.doFinal(conteudo.getBytes(StandardCharsets.UTF_8));
-
-            return Base64.getUrlEncoder().withoutPadding().encodeToString(assinatura);
-        } catch(Exception e) {
+            var assinatura = mac.doFinal(conteudoAssinatura.getBytes(StandardCharsets.UTF_8));
+            return Base64
+                    .getUrlEncoder()
+                    .withoutPadding()
+                    .encodeToString(assinatura);
+        } catch (Exception e) {
             throw new IllegalStateException("Erro ao gerar JWT.", e);
         }
+    }
+
+    public boolean isTokenValido(String token) {
+        String[] partesToken = token.split("\\.");
+        String header = partesToken[0];
+        String payload = partesToken[1];
+        String assinaturaToken = partesToken[2];
+
+        String assinaturaEsperada = assinar(header + "." + payload);
+        if (!assinaturaEsperada.equals(assinaturaToken)) {
+            return false;
+        }
+
+        byte[] payloadDecodificadoBytes = Base64.getUrlDecoder().decode(payload.getBytes(StandardCharsets.UTF_8));
+        String payloadDecodificado = new String(payloadDecodificadoBytes, StandardCharsets.UTF_8);
+
+        JsonNode json = objectMapper.readTree(payloadDecodificado);
+        long exp = json.get("exp").asLong();
+
+        return Instant.now().getEpochSecond() < exp;
+    }
+
+    public UsuarioEntity getUsuarioByToken(String token) {
+        String[] partesToken = token.split("\\.");
+        String header = partesToken[0];
+        String payload = partesToken[1];
+        String assinaturaToken = partesToken[2];
+
+        byte[] payloadDecodificadoBytes = Base64.getUrlDecoder().decode(payload);
+        String payloadDecodificado = new String(payloadDecodificadoBytes, StandardCharsets.UTF_8);
+
+        JsonNode json = objectMapper.readTree(payloadDecodificado);
+        String subjectUsuario = json.get("sub").asString();
+
+        return usuarioRepository
+                .findById(UUID.fromString(subjectUsuario))
+                .orElseThrow(() -> new RuntimeException("Erro ao resolver o usuário."));
     }
 }

@@ -8,8 +8,6 @@ import br.com.isaacpatrocinio.planeja_api.dominio.usuario.dto.LoginForm;
 import br.com.isaacpatrocinio.planeja_api.dominio.usuario.dto.UsuarioCadastroForm;
 import br.com.isaacpatrocinio.planeja_api.dominio.usuario.model.UsuarioEntity;
 import br.com.isaacpatrocinio.planeja_api.infra.security.JwtService;
-import org.springframework.context.annotation.Bean;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 

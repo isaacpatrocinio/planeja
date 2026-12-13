@@ -4,7 +4,6 @@ Aplicação full-stack de **controle de gastos**: registre despesas ou receitas,
 
 ![Dashboard](./assets/images/dashboard.png)
 
-
 ![Lançamentos](./assets/images/lancamentos.png)
 
 ## Sumário
@@ -13,6 +12,7 @@ Aplicação full-stack de **controle de gastos**: registre despesas ou receitas,
 - [Pré-requisitos](#pré-requisitos)
 - [Configuração](#configuração)
 - [Como rodar](#como-rodar)
+- [Versão publicada](#versão-publicada)
 - [Autenticação](#autenticação)
 - [Endpoints](#endpoints)
 
@@ -100,6 +100,13 @@ npm start
 
 A aplicação sobe em `http://localhost:4200`.
 
+## Versão publicada
+
+- **Interface:** https://app.isaacpatrocinio.com.br
+- **API:** https://api.isaacpatrocinio.com.br
+
+Ambos rodam no Render (plano gratuito). Se o serviço estiver inativo, a primeira requisição pode demorar cerca de 50 segundos.
+
 ## Autenticação
 
 As rotas de categorias, cartões e lançamentos exigem o header:
@@ -113,6 +120,8 @@ O token é obtido ao se cadastrar em `/auth/signup` ou ao fazer login em `/auth/
 Requisições sem token válido recebem `401 Unauthorized`.
 
 ## Endpoints
+
+> Os exemplos abaixo usam `http://localhost:8080`. Na versão publicada, a base é `https://api.isaacpatrocinio.com.br`.
 
 ### Autenticação
 

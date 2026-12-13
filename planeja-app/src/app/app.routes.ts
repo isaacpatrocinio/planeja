@@ -7,46 +7,58 @@ import { ListagemCategorias } from './categorias/listagem-categorias/listagem-ca
 import { CadastroLancamento } from './lancamentos/cadastro-lancamento/cadastro-lancamento';
 import { ListagemLancamentos } from './lancamentos/listagem-lancamentos/listagem-lancamentos';
 import { DashboardPage } from './dashboard/dashboard-page/dashboard-page';
+import { CadastroUsuarios } from './auth/cadastro-usuarios/cadastro-usuarios';
+import { authGuard } from './auth/auth-guard';
 
 export const routes: Routes = [
   {
-    path: "paginas",
+    path: 'login',
+    component: CadastroUsuarios,
+  },
+  {
+    path: '',
+    redirectTo: 'login',
+    pathMatch: 'full',
+  },
+  {
+    path: 'paginas',
     component: Template,
+    canActivate: [authGuard],
     children: [
       {
-        path: "",
-        redirectTo: "dashboard",
-        pathMatch: "full"
+        path: '',
+        redirectTo: 'dashboard',
+        pathMatch: 'full',
       },
       {
-        path: "dashboard",
-        component: DashboardPage
+        path: 'dashboard',
+        component: DashboardPage,
       },
       {
-        path: "cadastro-cartoes",
-        component: CadastroCartao
+        path: 'cadastro-cartoes',
+        component: CadastroCartao,
       },
       {
-        path: "listagem-cartoes",
-        component: ListagemCartoes
+        path: 'listagem-cartoes',
+        component: ListagemCartoes,
       },
       {
-        path: "cadastro-categorias",
-        component: CadastroCategoria
+        path: 'cadastro-categorias',
+        component: CadastroCategoria,
       },
       {
-        path: "listagem-categorias",
-        component: ListagemCategorias
+        path: 'listagem-categorias',
+        component: ListagemCategorias,
       },
       {
-        path: "cadastro-lancamentos",
-        component: CadastroLancamento
+        path: 'cadastro-lancamentos',
+        component: CadastroLancamento,
       },
       {
-        path: "listagem-lancamentos",
-        component: ListagemLancamentos
-      }
-    ]
-  }
+        path: 'listagem-lancamentos',
+        component: ListagemLancamentos,
+      },
+    ],
+  },
+  {path: '**', redirectTo: 'login'}
 ];
-

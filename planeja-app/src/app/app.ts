@@ -1,13 +1,19 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Template } from './template/template';
+import { AuthService } from './auth/auth-service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Template],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
 })
-export class App {
+export class App implements OnInit {
   protected readonly title = signal('planeja-app');
+
+  authService = inject(AuthService);
+
+  ngOnInit() {
+    this.authService.iniciarSessaoSalva();
+  }
 }

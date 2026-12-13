@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: ${DB_PRODUCTION_URL}
+    username: ${DB_PRODUCTION_USER}
+    password: ${DB_PRODUCTION_PASS}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true

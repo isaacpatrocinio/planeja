@@ -1,4 +1,4 @@
 export const environmentProd = {
   production: true,
-  apiUrl: 'https://planeja-api-rt9o.onrender.com',
+  apiUrl: 'https://api.isaacpatrocinio.com.br',
 };

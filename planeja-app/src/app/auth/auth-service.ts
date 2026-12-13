@@ -4,6 +4,7 @@ import { AuthResponse, CadastroUsuarioForm, LoginForm } from './cadastro-usuario
 import { Observable, tap } from 'rxjs';
 import { Router } from '@angular/router';
 import { jwtDecode } from 'jwt-decode';
+import {environmentProd} from '../../environments/environment-prod';
 
 interface JwtPayload {
   exp: number;
@@ -16,20 +17,20 @@ interface JwtPayload {
 export class AuthService {
   private readonly token_key = 'token_sessao';
   private readonly nome_usuario_key = 'nome_usuario_sessao';
-  private apiUrl = 'http://localhost:8080/auth';
+  private apiUrl = environmentProd.apiUrl;
   private http = inject(HttpClient);
   private logoutTimer?: ReturnType<typeof setTimeout>;
   private router = inject(Router);
 
   cadastrar(dados: CadastroUsuarioForm): Observable<AuthResponse> {
-    const endpoint = `${this.apiUrl}/signup`;
+    const endpoint = `${this.apiUrl}/auth/signup`;
     return this.http
       .post<AuthResponse>(endpoint, dados)
       .pipe(tap((response) => this.salvarSessao(response)));
   }
 
   logar(dados: LoginForm): Observable<AuthResponse> {
-    const endpoint = `${this.apiUrl}/signin`;
+    const endpoint = `${this.apiUrl}/auth/signin`;
 
     return this.http
       .post<AuthResponse>(endpoint, dados)

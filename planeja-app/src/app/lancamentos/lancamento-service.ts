@@ -5,13 +5,14 @@ import { DadosLancamentoForm, DetalhesLancamento, FiltroLancamento } from './dad
 import { DetalhesCategoria } from '../categorias/dados-categoria';
 import { DetalhesCartao } from '../cartoes/dados-cartao';
 import { PageResult } from '../common/pagination/page-result';
+import { environmentProd} from '../../environments/environment-prod';
 
 @Injectable({
   providedIn: 'root',
 })
 export class LancamentoService {
   http = inject(HttpClient);
-  baseUrl = 'http://localhost:8080/lancamentos';
+  baseUrl = environmentProd.apiUrl;
 
   criar(dados: DadosLancamentoForm): Observable<DetalhesLancamento> {
     return this.http.post<DetalhesLancamento>(this.baseUrl, dados);

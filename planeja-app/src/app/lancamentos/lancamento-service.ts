@@ -19,12 +19,12 @@ export class LancamentoService {
   }
 
   listarCategoriasDisponiveis(): Observable<DetalhesCategoria[]> {
-    const endpointUrl = `${this.baseUrl}/categorias-disponiveis`;
+    const endpointUrl = `${this.baseUrl}/lancamentos/categorias-disponiveis`;
     return this.http.get<DetalhesCategoria[]>(endpointUrl);
   }
 
   listarCartoesDisponiveis(): Observable<DetalhesCartao[]> {
-    const endpointUrl = `${this.baseUrl}/cartoes-disponiveis`;
+    const endpointUrl = `${this.baseUrl}/lancamentos/cartoes-disponiveis`;
     return this.http.get<DetalhesCartao[]>(endpointUrl);
   }
 
@@ -45,15 +45,15 @@ export class LancamentoService {
 
     params = params.set('page', page).set('size', size);
 
-    return this.http.get<PageResult<DetalhesLancamento>>(this.baseUrl, { params: params });
+    return this.http.get<PageResult<DetalhesLancamento>>(`${this.baseUrl}/lancamentos`, { params: params });
   }
 
   listarCategoriasParaFiltrar(): Observable<DetalhesCategoria[]> {
-    const endpointUrl = `${this.baseUrl}/categorias-listagem`;
+    const endpointUrl = `${this.baseUrl}/lancamentos/categorias-listagem`;
     return this.http.get<DetalhesCategoria[]>(endpointUrl);
   }
 
   deletarLancamento(id: string): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/${id}`);
+    return this.http.delete<void>(`${this.baseUrl}/lancamentos${id}`);
   }
 }

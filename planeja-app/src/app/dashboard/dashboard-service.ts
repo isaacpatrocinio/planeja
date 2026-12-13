@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, inject } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Dashboard } from './dados-dashboard';
 
@@ -7,10 +7,9 @@ import { Dashboard } from './dados-dashboard';
   providedIn: 'root',
 })
 export class DashboardService {
-
-  http = inject(HttpClient)
+  http = inject(HttpClient);
 
   obterDashboard(): Observable<Dashboard> {
-    return this.http.get<Dashboard>("http://localhost:8080/dashboard")
+    return this.http.get<Dashboard>('http://localhost:8080/dashboard');
   }
 }

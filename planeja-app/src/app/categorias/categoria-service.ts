@@ -8,23 +8,20 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class CategoriaService {
-  http = inject(HttpClient)
-  baseUrl = "http://localhost:8080/categorias"
+  http = inject(HttpClient);
+  baseUrl = 'http://localhost:8080/categorias';
 
-  criar(dados : DadosCategoriaForm) : Observable<DetalhesCategoria> {
-    return this.http.post<DetalhesCategoria>(this.baseUrl, dados)
-  }
-  
-  listar(
-    page: number = 0,
-    size: number = 10
-  ) : Observable<PageResult<DetalhesCategoria>> {
-    const url = `${this.baseUrl}?page=${page}&size=${size}`
-    return this.http.get<PageResult<DetalhesCategoria>>(url)
+  criar(dados: DadosCategoriaForm): Observable<DetalhesCategoria> {
+    return this.http.post<DetalhesCategoria>(this.baseUrl, dados);
   }
 
-  mudarStatus(id: string) : Observable<void> {
-    const url = `${this.baseUrl}/${id}/status`
-    return this.http.patch<void>(url, null)
+  listar(page: number = 0, size: number = 10): Observable<PageResult<DetalhesCategoria>> {
+    const url = `${this.baseUrl}?page=${page}&size=${size}`;
+    return this.http.get<PageResult<DetalhesCategoria>>(url);
+  }
+
+  mudarStatus(id: string): Observable<void> {
+    const url = `${this.baseUrl}/${id}/status`;
+    return this.http.patch<void>(url, null);
   }
 }

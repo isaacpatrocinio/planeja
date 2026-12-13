@@ -30,16 +30,8 @@ export class DashboardPage implements OnInit {
   maiorDespesaCategoria(despesas: DespesaCategoriaResumo[]): number {
     if (despesas.length == 0) return 0
 
-    let maior = despesas[0].valor
-    for (let i = 0; i < despesas.length; i++) {
-      if (i > maior) {
-        maior = i
-      }
-    }
-    return maior
-
-    // const valoresDespesas = despesas.map(despesa => despesa.valor)
-    // return Math.max(...valoresDespesas)
+    const valoresDespesas = despesas.map(despesa => despesa.valor)
+    return Math.max(...valoresDespesas)
   }
 
   formatarMoeda(valor: number): string {

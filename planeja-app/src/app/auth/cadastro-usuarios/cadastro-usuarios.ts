@@ -74,6 +74,7 @@ export class CadastroUsuarios implements OnInit {
       this.service.cadastrar(dados).subscribe({
         next: () => {
           this.onAuthSuccess();
+          this.toast.success('Cadastrado com sucesso.');
         },
         error: (error) => {
           this.onAuthError(error);
@@ -86,6 +87,7 @@ export class CadastroUsuarios implements OnInit {
     this.service.logar(dadosLogin).subscribe({
       next: () => {
         this.onAuthSuccess();
+        this.toast.success('Autenticado com sucesso.');
       },
       error: (error) => {
         this.onAuthError(error);
@@ -95,7 +97,6 @@ export class CadastroUsuarios implements OnInit {
 
   onAuthSuccess() {
     this.router.navigate(['/paginas']);
-    this.toast.success('Autenticado com sucesso.');
   }
 
   onAuthError(response: any) {

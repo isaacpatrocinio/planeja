@@ -15,7 +15,7 @@ export class LancamentoService {
   baseUrl = environmentProd.apiUrl;
 
   criar(dados: DadosLancamentoForm): Observable<DetalhesLancamento> {
-    return this.http.post<DetalhesLancamento>(this.baseUrl, dados);
+    return this.http.post<DetalhesLancamento>(`${this.baseUrl}/lancamentos`, dados);
   }
 
   listarCategoriasDisponiveis(): Observable<DetalhesCategoria[]> {
@@ -54,6 +54,6 @@ export class LancamentoService {
   }
 
   deletarLancamento(id: string): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/lancamentos${id}`);
+    return this.http.delete<void>(`${this.baseUrl}/lancamentos/${id}`);
   }
 }

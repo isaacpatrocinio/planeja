@@ -18,7 +18,7 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**")
-                .allowedOrigins("*")
+                .allowedOrigins("http://localhost:4200", "https://planeja-app.onrender.com", "https://app.isaacpatrocinio.com.br")
                 .allowedMethods("GET", "PUT", "PATCH", "DELETE", "POST")
                 .allowedHeaders("*");
     }

@@ -1,4 +1,5 @@
-import { Component, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
+import {AuthService} from '../../../auth/auth-service';
 
 @Component({
   selector: 'app-header',
@@ -8,4 +9,6 @@ import { Component, input } from '@angular/core';
 })
 export class Header {
   titulo = input.required<string>();
+  authService = inject(AuthService);
+  nomeUsuario = this.authService.getNomeUsuario();
 }

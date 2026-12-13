@@ -100,7 +100,15 @@ public class JwtService {
     }
 
     public boolean isTokenValido(String token) {
+        if(token == null || token.isBlank()) {
+            return false;
+        }
+
         String[] partesToken = token.split("\\.");
+        if (partesToken.length != 3) {
+            return false;
+        }
+
         String header = partesToken[0];
         String payload = partesToken[1];
         String assinaturaToken = partesToken[2];
